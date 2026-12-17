@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Вопрос</title>
+  <title>Небольшой опрос</title>
   <style>
     body {
       margin: 0;
@@ -25,8 +25,15 @@
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
       text-align: center;
     }
+    .progress {
+      font-size: 13px;
+      color: #9f1239;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
     h1 {
-      font-size: 22px;
+      font-size: 21px;
+      line-height: 1.35;
       margin: 0 0 18px;
     }
     .options {
@@ -46,13 +53,18 @@
     button:active {
       transform: scale(0.99);
     }
+    .sweet-text {
+      font-size: 16px;
+      line-height: 1.55;
+      color: #3f3438;
+      margin: 0 0 16px;
+    }
     .result {
       display: none;
     }
     .result img {
       width: 100%;
       border-radius: 12px;
-      margin-top: 12px;
       display: block;
     }
   </style>
@@ -60,24 +72,69 @@
 <body>
   <div class="card">
     <div id="poll">
-      <h1>Ты любишь мужа?</h1>
-      <div class="options">
-        <button type="button" onclick="showPhoto()">Да</button>
-        <button type="button" onclick="showPhoto()">Очень сильно</button>
-      </div>
+      <div id="progress" class="progress"></div>
+      <h1 id="question"></h1>
+      <div id="options" class="options"></div>
     </div>
 
     <div id="result" class="result">
-      <h1>Я тоже тебя люблю!</h1>
+      <h1>Я тоже тебя очень люблю!</h1>
+      <p class="sweet-text">
+        Дорогая Анастасия, любимая жена и прекрасная мама, мы с Тимофеем приготовили тебе приятность.
+        Спасибо тебе за тепло, улыбки и заботу каждый день.
+        С тобой любой день становится светлее, и я очень счастлив, что ты рядом.
+      </p>
       <img src="photo.png" alt="Фото">
     </div>
   </div>
 
   <script>
-    function showPhoto() {
-      document.getElementById('poll').style.display = 'none';
-      document.getElementById('result').style.display = 'block';
+    const steps = [
+      {
+        question: 'Улыбнёшься прямо сейчас?',
+        options: ['Уже улыбаюсь', 'Попробую']
+      },
+      {
+        question: 'Помнишь, как сильно ты мне дорога?',
+        options: ['Конечно помню', 'Напомни ещё раз']
+      },
+      {
+        question: 'Ты любишь мужа?',
+        options: ['Да', 'Очень сильно']
+      }
+    ];
+
+    let current = 0;
+
+    function renderStep() {
+      const step = steps[current];
+      document.getElementById('progress').textContent =
+        'Вопрос ' + (current + 1) + ' из ' + steps.length;
+      document.getElementById('question').textContent = step.question;
+
+      const optionsBox = document.getElementById('options');
+      optionsBox.innerHTML = '';
+
+      step.options.forEach(function (label) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = label;
+        btn.onclick = nextStep;
+        optionsBox.appendChild(btn);
+      });
     }
+
+    function nextStep() {
+      current += 1;
+      if (current < steps.length) {
+        renderStep();
+      } else {
+        document.getElementById('poll').style.display = 'none';
+        document.getElementById('result').style.display = 'block';
+      }
+    }
+
+    renderStep();
   </script>
 </body>
 </html>
