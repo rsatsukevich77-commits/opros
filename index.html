@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вопрос</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #fdf2f4;
+      color: #1f1a1c;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      box-sizing: border-box;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 18px;
+    }
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+    button {
+      padding: 14px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: #e11d48;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:active {
+      transform: scale(0.99);
+    }
+    .result {
+      display: none;
+    }
+    .result img {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 12px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="poll">
+      <h1>Ты любишь мужа?</h1>
+      <div class="options">
+        <button type="button" onclick="showPhoto()">Да</button>
+        <button type="button" onclick="showPhoto()">Очень сильно</button>
+      </div>
+    </div>
+
+    <div id="result" class="result">
+      <h1>Я тоже тебя люблю!</h1>
+      <img src="photo.jpg" alt="Фото">
+    </div>
+  </div>
+
+  <script>
+    function showPhoto() {
+      document.getElementById('poll').style.display = 'none';
+      document.getElementById('result').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
